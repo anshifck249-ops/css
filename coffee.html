@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Shop Website</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        .login-container { max-width: 400px; margin: 100px auto; padding: 20px; border: 1px solid #ccc; border-radius: 5px; text-align: center; }
+        .login-container input { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; }
+        .login-container button { width: 92%; padding: 10px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        .dashboard { display: none; }
+        .sidebar { height: 100%; width: 200px; position: fixed; z-index: 1; top: 0; left: 0; background-color: #333; padding-top: 20px; }
+        .sidebar a { padding: 15px 15px 15px 20px; text-decoration: none; font-size: 18px; color: white; display: block; }
+        .sidebar a:hover { background-color: #575757; }
+        .content { margin-left: 220px; padding: 20px; }
+        .menu-item { border-bottom: 1px solid #ddd; padding: 10px 0; display: flex; justify-content: space-between; }
+        .menu-item span { font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="login-container" id="loginPage">
+        <h2>Login to Coffee Shop</h2>
+        <input type="text" placeholder="Phone Number / Email" required>
+        <input type="password" placeholder="Password" required>
+        <button onclick="showDashboard()">Login</button>
+    </div>
+
+    <div class="dashboard" id="dashboardPage">
+        <div class="sidebar">
+            <a href="#" onclick="showSection('menu')">Menu</a>
+            <a href="#" onclick="showSection('contact')">Contact</a>
+            <a href="#" onclick="showSection('support')">Customer Support</a>
+        </div>
+
+        <div class="content" id="mainContent">
+            <h1>Welcome to Our Coffee Shop</h1>
+            <div id="sectionContent"></div>
+        </div>
+    </div>
+
+    <script>
+        function showDashboard() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('dashboardPage').style.display = 'block';
+            showSection('menu');
+        }
+
+        function showSection(section) {
+            let content = '';
+            if (section === 'menu') {
+                content = `<h2>Our Coffee Menu</h2>
+                           <div class="menu-item"><span>Espresso</span> <span>$3.00</span></div>
+                           <div class="menu-item"><span>Cappuccino</span> <span>$4.00</span></div>
+                           <div class="menu-item"><span>Latte</span> <span>$4.50</span></div>
+                           <div class="menu-item"><span>Americano</span> <span>$3.50</span></div>`;
+            } else if (section === 'contact') {
+                content = `<h2>Contact Us</h2>
+                           <p>Phone: 123-456-7890</p>
+                           <p>Email: info@coffeeshop.com</p>`;
+            } else if (section === 'support') {
+                content = `<h2>Customer Support</h2>
+                           <p>Need help? Call our support team at 987-654-3210.</p>`;
+            }
+            document.getElementById('sectionContent').innerHTML = content;
+        }
+    </script>
+</body>
+</html>
+</body>
+</html>
